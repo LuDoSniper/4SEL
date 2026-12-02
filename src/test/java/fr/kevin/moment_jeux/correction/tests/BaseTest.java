@@ -27,15 +27,20 @@ public abstract class BaseTest {
     @BeforeEach
     public void setUp() {
         ChromeOptions options = new ChromeOptions();
-        if ("true".equalsIgnoreCase(System.getenv("HEADLESS"))) {
+        boolean headless = "true".equalsIgnoreCase(System.getenv("HEADLESS"));
+
+        if (headless) {
             options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage", "--window-size=1920,1080");
         }
         // Disable the check passsword security from the web browser
         options.setExperimentalOption("prefs", Map.of(
-            "profile.password_manager_leak_detection", false
+                "profile.password_manager_leak_detection", false
         ));
         driver = new ChromeDriver(options);
-        driver.manage().window().maximize();
+
+        if (!headless) {
+            driver.manage().window().maximize();
+        }
     }
 
     @RegisterExtension
