@@ -7,7 +7,7 @@ import java.util.List;
 
 public class RegisterPage extends BasePage {
 
-    private final By nickname = By.name("nickname-doesntwork");
+    private final By nickname = By.name("nickname"); // nickname-doesntwork <- bad
     private final By email = By.name("email");
     private final By birthedAt = By.name("birthedAt");
     private final By password = By.name("password");
