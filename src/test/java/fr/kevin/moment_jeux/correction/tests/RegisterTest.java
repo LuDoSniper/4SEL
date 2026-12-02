@@ -3,12 +3,18 @@ package fr.kevin.moment_jeux.correction.tests;
 import fr.kevin.moment_jeux.correction.pages.LoginPage;
 import fr.kevin.moment_jeux.correction.pages.RegisterPage;
 import fr.kevin.moment_jeux.repository.UserRepository;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.Description;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Feature("Inscription")
 public class RegisterTest extends BaseTest {
 
     private static final String NICKNAME = "gamer123";
@@ -28,16 +34,19 @@ public class RegisterTest extends BaseTest {
     }
 
     @Test // 3.7
+    @Story("Création d'un compte joueur")
+    @Description("Vérifie qu'un nouvel utilisateur peut créer un compte joueur en renseignant des informations valides, qu'un message de confirmation est affiché et qu'il peut ensuite se connecter avec ses nouveaux identifiants.")
+    @Severity(SeverityLevel.CRITICAL)
     public void testRegisterNewGamer() {
         LoginPage lp = new RegisterPage(driver)
-                .open()
-                .fillForm(
-                    NICKNAME,
-                    "gamer123@gmail.com",
-                    "10102000",
-                    PASSWORD
-                )
-                .submit();
+            .open()
+            .fillForm(
+                NICKNAME,
+                "gamer123@gmail.com",
+                "10102000",
+                PASSWORD
+            )
+            .submit();
 
         assertTrue(lp.getFlashMessage().contains("Votre compte a été créé avec succès !"));
 
