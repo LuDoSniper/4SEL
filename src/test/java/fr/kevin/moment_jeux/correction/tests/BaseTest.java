@@ -79,7 +79,7 @@ public abstract class BaseTest {
         driver.manage().window().setSize(new Dimension(1920, 1080));
         writeAllureEnvironment(driver);
 
-        if (driver instanceof RemoteWebDriver remote) {
+        if (gridUrl != null && driver instanceof RemoteWebDriver remote) {
             remote.setFileDetector(new LocalFileDetector());
         }
     }
