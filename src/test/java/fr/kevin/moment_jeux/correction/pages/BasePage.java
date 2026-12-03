@@ -1,21 +1,23 @@
 package fr.kevin.moment_jeux.correction.pages;
 
 import fr.kevin.moment_jeux.correction.utils.TestConfig;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 import java.util.List;
 
 public abstract class BasePage {
 
-    protected static final String BASE_URL = "http://localhost:" + TestConfig.get("server.port");
+    protected static final String BASE_URL = System.getenv().getOrDefault(
+            "BASE_URL",
+            "http://localhost:" + TestConfig.get("server.port")
+    );
     protected static final String HOME_PATH = "/";
     protected static final String LOGIN_PATH = "/login";
     protected static final String REGISTER_PATH = "/inscription";
@@ -105,6 +107,26 @@ public abstract class BasePage {
         WebElement field = waitVisible(locator);
         field.clear();
         field.sendKeys(text);
+    }
+
+    protected void typeDate(By locator, String text) {
+        WebElement field = waitVisible(locator);
+
+        LocalDate date = LocalDate.parse(
+                text,
+                DateTimeFormatter.ofPattern("ddMMuuuu")
+                        .withResolverStyle(ResolverStyle.STRICT)
+        );
+
+        ((JavascriptExecutor) driver).executeScript(
+                """
+                arguments[0].value = arguments[1];
+                arguments[0].dispatchEvent(new Event('input', { bubbles: true }));
+                arguments[0].dispatchEvent(new Event('change', { bubbles: true }));
+                """,
+                field,
+                date.toString()
+        );
     }
 
     protected boolean isPresent(By locator) {

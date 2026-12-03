@@ -7,7 +7,7 @@ import java.util.List;
 
 public class RegisterPage extends BasePage {
 
-    private final By nickname = By.name("nickname-doesntwork"); // nickname-doesntwork <- bad
+    private final By nickname = By.name("nickname"); // nickname-doesntwork <- bad
     private final By email = By.name("email");
     private final By birthedAt = By.name("birthedAt");
     private final By password = By.name("password");
@@ -27,7 +27,7 @@ public class RegisterPage extends BasePage {
     public RegisterPage fillForm(String nickname, String email, String birthDate, String password) {
         type(this.nickname, nickname);
         type(this.email, email);
-        type(this.birthedAt, birthDate);
+        typeDate(this.birthedAt, birthDate);
         type(this.password, password);
         return this;
     }

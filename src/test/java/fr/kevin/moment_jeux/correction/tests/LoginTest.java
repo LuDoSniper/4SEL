@@ -77,7 +77,7 @@ public class LoginTest extends BaseTest {
     public void testLoginAsGamer() {
         String loggedUser = new LoginPage(driver)
                 .open()
-                .loginAs("jacklynhyde", "321") // 321 <- bad
+                .loginAs("jacklynhyde", "123") // 321 <- bad
                 .getLoggedUserName();
 
         assertTrue(loggedUser.contains("jacklynhyde"));
