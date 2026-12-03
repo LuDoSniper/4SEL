@@ -94,6 +94,13 @@ jobs:
           GRID_URL: http://localhost:4444
           BASE_URL: http://host.docker.internal:8082
 
+      - name: Sauvegarder les résultats Allure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.browser }}
+          path: target/allure-results/
+
       - name: Arrêter la Grid
         if: always()
         run: make grid-down
