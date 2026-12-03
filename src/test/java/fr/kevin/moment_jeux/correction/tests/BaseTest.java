@@ -10,6 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -77,6 +78,10 @@ public abstract class BaseTest {
 
         driver.manage().window().setSize(new Dimension(1920, 1080));
         writeAllureEnvironment(driver);
+
+        if (driver instanceof RemoteWebDriver remote) {
+            remote.setFileDetector(new LocalFileDetector());
+        }
     }
 
     @RegisterExtension

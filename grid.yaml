@@ -1,3 +1,9 @@
+x-browser-env: &env
+  SE_EVENT_BUS_HOST: selenium-hub
+  SE_NODE_MAX_SESSIONS: 4
+  SE_VNC_NO_PASSWORD: "true"
+  LANGUAGE: fr_FR
+
 services:
   selenium-hub:
     image: selenium/hub:latest
@@ -8,10 +14,7 @@ services:
     image: selenium/node-chrome:latest
     shm_size: 2gb
     depends_on: [selenium-hub]
-    environment:
-      SE_EVENT_BUS_HOST: selenium-hub
-      SE_NODE_MAX_SESSIONS: 4
-      SE_VNC_NO_PASSWORD: "true"
+    environment: *env
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -19,9 +22,6 @@ services:
     image: selenium/node-firefox:latest
     shm_size: 2gb
     depends_on: [ selenium-hub ]
-    environment:
-      SE_EVENT_BUS_HOST: selenium-hub
-      SE_NODE_MAX_SESSIONS: 2
-      SE_VNC_NO_PASSWORD: "true"
+    environment: *env
     extra_hosts:
       - "host.docker.internal:host-gateway"
