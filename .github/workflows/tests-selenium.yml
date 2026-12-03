@@ -55,6 +55,11 @@ jobs:
     name: Tests Selenium Grid
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+
     steps:
       - uses: actions/checkout@v4
 
